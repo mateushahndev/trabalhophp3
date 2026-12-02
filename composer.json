@@ -1,0 +1,27 @@
+{
+    "name": "opcoes-b3/app",
+    "description": "Sistema acadêmico para negociação de opções sobre ações e índices na B3.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.4",
+        "ext-pdo": "*",
+        "ext-curl": "*",
+        "ext-zip": "*",
+        "laravel/framework": "^13.0",
+        "academe/php-finance": "^1.0",
+        "guzzlehttp/guzzle": "^8.2",
+        "symfony/cache": "^8.1"
+    },
+    "autoload": {
+        "files": [
+            "app/Support/helpers.php"
+        ],
+        "psr-4": {
+            "Opcoes\\": "app/"
+        }
+    },
+    "scripts": {
+        "serve": "php -S 127.0.0.1:8010 -t public"
+    }
+}
