@@ -61,7 +61,7 @@ final class PositionController
         } catch (\Throwable $e) {
             throw ValidationException::withMessages([
                 '_global' => $e->getMessage(),
-            ])->setRedirection('/posicoes/novo')->withInput();
+            ])->redirectTo('/posicoes/novo');
         }
 
         return redirect('/posicoes')->with('success', 'Posição aberta com sucesso!');
@@ -112,7 +112,7 @@ final class PositionController
                     $quantidade,
                     (int) $position->quantidade_aberta,
                 ),
-            ])->setRedirection(sprintf('/posicoes/%d/fechar', $id))->withInput();
+            ])->redirectTo(sprintf('/posicoes/%d/fechar', $id));
         }
 
         Transaction::record(
@@ -170,7 +170,7 @@ final class PositionController
 
         throw ValidationException::withMessages([
             'contrato_id' => 'Selecione um contrato válido.',
-        ])->setRedirection('/posicoes/novo')->withInput();
+        ])->redirectTo('/posicoes/novo');
     }
 
     private function assertOwnPosition(Position $position, ?int $userId = null): void
