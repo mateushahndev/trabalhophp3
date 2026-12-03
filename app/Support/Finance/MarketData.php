@@ -97,12 +97,16 @@ class MarketData
         $rets = self::returns($closes);
         $series = new TSeries(array_values($rets), array_keys($rets), 'D');
         $rfr = ReferenceRates::riskFreeRate()[0];
+        $cumRet = $series->cumRet();
+        $n = count($rets);
+        $anlzdRet = $cumRet > -1.0 ? (((1.0 + $cumRet) ** (252 / $n)) - 1.0) * 100 : -100.0;
+
         return [
             'spot' => (float) end($closes),
             'last_close' => array_key_last($closes),
-            'observations' => count($rets),
-            'cumulative_return' => $series->cumRet(),
-            'annualized_return' => $series->anlzdRet() * 100,
+            'observations' => $n,
+            'cumulative_return' => $cumRet,
+            'annualized_return' => $anlzdRet,
             'volatility' => $series->std() * sqrt(252),
             'sharpe' => $series->sharpeRatio($rfr),
             'sortino' => $series->sortino(0.0),
