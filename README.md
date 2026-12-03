@@ -2,8 +2,6 @@
 
 O sistema é uma aplicação web desenvolvida para a disciplina de Linguagens de Programação Web, originalmente construída em PHP puro e reescrita em **Laravel**. O seu objetivo é permitir a autenticação de usuários, gestão de contratos de opções B3 (`CALL` e `PUT`), controle de posições financeiras ativas e encerradas, histórico de transações, análise de risco (Black-Scholes, gregos, benchmark e Fama-French) e visualização de estatísticas de mercado via Yahoo Finance.
 
-> Tudo o que diz respeito ao *runtime* (`composer`, `artisan`, `.env`, etc.) acontece dentro da pasta `htdocs/`. A pasta `oldhtdocs/` é mantida apenas como referência histórica da aplicação anterior.
-
 ## Integrantes e Atividades
 
 - **Ian Carlos (iancfa):**
@@ -78,8 +76,8 @@ Realizou o bootstrap da migração do projeto para Laravel (`composer.json`, con
 
 1. **Clonar o repositório e instalar dependências:**
 ```bash
-git clone https://github.com/mateushahndev/trabalho-php.git
-cd trabalho-php/htdocs
+git clone https://github.com/mateushahndev/trabalhophp3.git
+cd trabalhophp3/htdocs
 composer update --no-interaction
 composer dump-autoload --no-interaction
 ```
@@ -101,7 +99,7 @@ ALTER DATABASE opcoes_b3 OWNER TO opcoes_user;
 ```
 
 3. **Configurar o arquivo `.env` e gerar a chave da aplicação:**
-   Na pasta `htdocs/`:
+
 ```bash
 cp .env.example .env
 php artisan key:generate
