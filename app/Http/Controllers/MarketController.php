@@ -1,62 +1,63 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Opcoes\Http\Controllers;
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use Opcoes\Models\Contract;
 use Opcoes\Support\Finance\MarketData;
 use Opcoes\Support\Finance\Online;
 use Opcoes\Support\Finance\ReferenceRates;
 use Opcoes\Support\Pager;
 
-class MarketController
+/**
+ * Mercados & estatísticas dos ativos subjacentes dos contratos.
+ */
+final class MarketController
 {
-    // Ativos padrão da B3 mostrados em Mercados (standalone, sem depender de contratos)
-    private const ATIVOS_B3 = [
-        'IBOV',
-        'PETR4',
-        'VALE3',
-        'ITUB4',
-        'BBDC4',
-        'ABEV3',
-        'B3SA3',
-        'WEGE3',
-        'MGLU3',
-        'RENT3',
-    ];
-
     public function index(): View
     {
+        Auth::user();
+
         $online = Online::is();
         [$rfr, $rfrLabel] = ReferenceRates::riskFreeRate();
 
         $perPage = max(1, (int) config('pagination.markets_per_page', 20));
-        $total = count(self::ATIVOS_B3);
+        $total = Contract::countDistinctAtivos();
         $pages = max(1, (int) ceil($total / $perPage));
+
         $page = max(1, min((int) request()->integer('page', 1), $pages));
 
-        $ativos = array_slice(self::ATIVOS_B3, ($page - 1) * $perPage, $perPage);
+        $ativos = $total > 0
+            ? Contract::distinctAtivosPage($perPage, ($page - 1) * $perPage)
+            : [];
 
         $historyDays = (int) config('finance.history_days', 365);
         $chartDays = (int) config('finance.chart_days', 365);
+
         $underlyings = [];
 
         foreach ($ativos as $ativo) {
             if (!$online) {
+                $closes = [];
                 $stats = null;
                 $symbol = '?';
-                $chartCloses = [];
             } else {
-                $history = MarketData::closes($ativo, $historyDays);
-                $stats = count($history) >= 30 ? MarketData::stats($ativo, $historyDays) : null;
-                $symbol = MarketData::yahooSymbol($ativo);
-                $chartCloses = MarketData::closes($ativo, $chartDays);
+                $history = MarketData::closes((string) $ativo, $historyDays);
+                $stats = count($history) >= 30 ? MarketData::stats((string) $ativo, $historyDays) : null;
+                $symbol = MarketData::yahooSymbol((string) $ativo);
             }
 
+            $chartCloses = $online ? MarketData::closes((string) $ativo, $chartDays) : [];
+
             $underlyings[] = [
-                'ativo' => $ativo,
+                'ativo' => (string) $ativo,
                 'symbol' => $symbol,
                 'spot' => $chartCloses !== [] ? (float) end($chartCloses) : null,
-                'stats' => $stats,
+                'stats' => $stats ?? null,
+                // Só o lado numérico do gráfico interessa ao canvas JS.
                 'closes' => array_values(array_slice($chartCloses, -$chartDays)),
             ];
         }
