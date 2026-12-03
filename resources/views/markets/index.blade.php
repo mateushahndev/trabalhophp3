@@ -4,7 +4,7 @@
 
 @section('content')
     <div class="page-header">
-        <h1>Mercados & Estatísticas</h1>
+        <h1>Mercados &amp; Estatísticas</h1>
         @if ($online)
             <span class="badge badge-aberta">Conectado</span>
             <small class="muted">RF: {{ $rfr_label }} ({{ round((float) $rfr * 100, 4) }}%)</small>
@@ -36,7 +36,7 @@
                     <div class="stats-grid">
                         <div class="stat-card">
                             <span class="stat-label">Retorno anualizado</span>
-                            <span class="stat-value">{{ round((float) $u['stats']['annualized_return'] * 100, 2) }}%</span>
+                            <span class="stat-value">{{ round((float) $u['stats']['annualized_return'], 2) }}%</span>
                         </div>
                         <div class="stat-card">
                             <span class="stat-label">Volatilidade anualizada</span>
@@ -54,7 +54,7 @@
                 @endif
 
                 @if ($u['closes'] !== [])
-                    <canvas class="price-chart" width="600" height="250" data-closes="{{ e(json_encode($u['closes'], JSON_THROW_ON_ERROR)) }}"></canvas>
+                    <canvas class="price-chart" width="600" height="250" data-closes="{{ json_encode($u['closes'], JSON_THROW_ON_ERROR) }}"></canvas>
                 @endif
             </section>
         @endforeach
