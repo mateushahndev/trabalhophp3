@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Opcoes\Models\Contract;
-use Opcoes\Models\Position;
 use Opcoes\Models\Transaction;
 use Opcoes\Support\Pager;
 
@@ -86,7 +85,7 @@ final class TransactionController
         if (!Contract::query()->whereKey((int) $data['contrato_id'])->exists()) {
             throw ValidationException::withMessages([
                 'contrato_id' => 'Selecione um contrato válido.',
-            ])->withInput();
+            ]);
         }
 
         $sqlDt = null;
@@ -104,7 +103,7 @@ final class TransactionController
             if ($sqlDt === null) {
                 throw ValidationException::withMessages([
                     'data_transacao' => 'Formato de data inválido.',
-                ])->withInput();
+                ]);
             }
         }
 
@@ -121,7 +120,7 @@ final class TransactionController
         } catch (\DomainException $e) {
             throw ValidationException::withMessages([
                 'quantidade' => $e->getMessage(),
-            ])->withInput();
+            ]);
         }
 
         return redirect('/transacoes')->with('success', 'Transação registrada com sucesso!');
