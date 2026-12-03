@@ -3,7 +3,8 @@
 .env
 .env.backup
 /storage/*.key
-/storage/finance
+/storage/finance/*
+!/storage/finance/cache/.gitignore
 /storage/logs/*
 !/storage/logs/.gitignore
 /storage/framework/cache/data/*
