@@ -8,6 +8,7 @@ use Opcoes\Http\Controllers\MarketController;
 use Opcoes\Http\Controllers\ProfileController;
 use Opcoes\Http\Controllers\ContractController;
 use Opcoes\Http\Controllers\PositionController;
+use Opcoes\Http\Controllers\TransactionController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -48,4 +49,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/posicoes', [PositionController::class, 'store'])->name('positions.store');
     Route::get('/posicoes/{id}/fechar', [PositionController::class, 'closeForm'])->whereNumber('id')->name('positions.close.form');
     Route::post('/posicoes/{id}/fechar', [PositionController::class, 'close'])->whereNumber('id')->name('positions.close');
+
+    // transacoes
+    Route::get('/transacoes', [TransactionController::class, 'index'])->name('transactions');
+    Route::get('/transacoes/novo', [TransactionController::class, 'create'])->name('transactions.create');
+    Route::post('/transacoes', [TransactionController::class, 'store'])->name('transactions.store');
 });
